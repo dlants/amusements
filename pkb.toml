@@ -1,4 +1,4 @@
-maxReindexCost = 10.0
+maxReindexCost = 5.0
 exclude = ["node_modules", "docs", "static", "plans", "notion-to-static-site", "package-lock.json"]
 
 [embedding]
