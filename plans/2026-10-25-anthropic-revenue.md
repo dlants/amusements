@@ -123,7 +123,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Seed leads: The Information and Reuters reporting on Anthropic investor forecasts; statements by Dario Amodei or CFO Krishna Rao on targets.
 - Tests: each target records when it was made and the year it refers to; any target whose date has passed is checked against the actuals from the revenue stage.
 
-## Research: funding, costs, and compute
+## Research: funding, costs, and compute ✅
+
+- Done: `anthropic-research/funding/findings.md` (FUND-1..FUND-28): rounds Series A to H ($965B post-money May 2026), Amazon/Alphabet/Zoom SEC stake disclosures, margins and losses (labeled GAAP/accounting vs cash), compute commitments (≥$518B total per Reuters on the prospectus). Deviation: no subagent tool and the search budget was capped at five searches, so one inline round with no leads.md. Early rounds (FUND-1) weren't re-verified. Open conflict: whether Amazon bought Series G preferred (FUND-7).
 
 - Goal: `anthropic-research/funding/` covers each funding round (amount, valuation, lead), Amazon and Google stakes, gross margin and operating losses, inference/training cost figures, and compute commitments (AWS Rainier, Google TPUs, Microsoft/Nvidia, others).
 - Seed leads: Anthropic's own funding announcements; Amazon and Alphabet SEC filings (they mark their Anthropic stakes, which can reveal valuation and losses, similar to Microsoft's equity-method disclosure for OpenAI).
