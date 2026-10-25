@@ -140,3 +140,18 @@ Compared with OpenAI (see `openai.md`). Anthropic figures are gross, OpenAI's ne
 - Q2 2026: Anthropic ~$11.6B vs OpenAI $6.7B (~1.73x), with an operating profit vs OpenAI's $12.3B operating loss. Even a 27% haircut leaves Anthropic ahead. [source](https://www.calcalistech.com/ctechnews/article/tgb6eqw4z) [source](https://aiweekly.co/alerts/wsj-openai-q2-revenue-grew-18-qoq-to-67b-as-operating-margin-sank-further)
 - Q3 2026: Anthropic $16.8B; no OpenAI Q3 figure. Run rates: Anthropic >$65B (end-July, gross) vs OpenAI ~$50B (end-Sept, net). [source](https://money.usnews.com/investing/news/articles/2026-10-14/anthropics-q3-revenue-surges-45-to-nearly-17-billion) [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html)
 - Valuation: Anthropic $965B (May) vs OpenAI $852B (Mar), with OpenAI raising at $1.4T pre-money in October. [source](https://www.cnbc.com/2026/05/28/anthropic-open-ai-startup-value.html) [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html)
+
+## Growth fit
+
+Computed by `anthropic_growth_fit.py` (all figures gross basis; run it to see residuals).
+
+- 2025: Dec run rate $9B and $4.6B revenue imply 15.5%/mo intra-year growth (sum matches exactly). This back-projects a Jan 2025 run rate of ~$1.85B vs the reported ~$1B, so 2025 growth was back-loaded rather than constant; a 2025 `dec_from_annual` should use g = 0.155.
+- 2026, single exponential from Dec 2025: best fit 30%/mo, but residuals are large (Q1 −17%, Q2 −25%, Q3 +14%) and it implies a $216B Dec 2026 run rate. Growth clearly decelerated during the year, so this fit isn't used for projection.
+- Q3 2026 alone (July = $65B/12, quarter = $16.8B): 3.3%/mo, giving a Dec 2026 run rate of ~$77B, below the ~$110B investor estimate (third-party).
+- Projection: start from the Q3-fit Dec 2026 run rate, decay growth 0.7x per year (as in the OpenAI model), and solve 2027 growth so 2028 revenue equals $195B (midpoint of the Aug 2026 $190–200B target). Result `PROJECTION_MODEL`:
+  - (2026, 6.4, 0.033): use actual Q1–Q3 plus fitted Q4 for the 2026 annual figure, not this row's annual (~$64B)
+  - (2027, 12.5, 0.057): annual ~$112B, about 2x the stale Dec 2025 $55B forecast
+  - (2028, 20.0, 0.040): annual $195B, matches target
+  - (2029, 27.9, 0.028): annual ~$289B, about 2x the stale Dec 2025 $148B forecast
+  - (2030, 35.2, 0.020): annual ~$381B, extrapolation
+- Caveat: hitting the 2028 target needs 2027 growth (5.7%/mo) above the Q3 2026 rate (3.3%/mo), so the target assumes re-acceleration or that Q3 understated momentum.

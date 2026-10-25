@@ -147,7 +147,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Process: the main agent writes this itself from the `findings.md` files and `verification.md` (no subagent, so the voice and structure stay consistent). Unconfirmed figures that are kept get their "single source" or "disputed" note inline. Delete the scratch directory once everything is carried over.
 - Tests: every bullet has an inline URL; the gross/net caveat appears wherever Anthropic and OpenAI figures are compared; nothing in the note is missing from the scratch files (no new unsourced claims).
 
-## Growth fit
+## Growth fit ✅
+
+- Done: `notes/human-level-ai-predictions/anthropic_growth_fit.py` prints residuals; write-up in `anthropic.md` "Growth fit". 2025 g=0.155 (annual exact; Jan run rate back-projects to $1.85B vs $1B, so growth was back-loaded). Deviation: a single 2026 exponential fits poorly (Q residuals −17/−25/+14%), so the projection starts from a Q3-only fit (3.3%/mo, Dec 2026 ~$77B run rate) and decays growth 0.7x/yr with 2027 growth solved to hit the $195B 2028 target. Plotting should use actual 2026 quarters for the 2026 annual point, not the model's 2026 row.
 
 - Goal: a fitted intra-year growth rate and a `PROJECTION_MODEL` for Anthropic, documented in `anthropic.md`.
 - Tests: the fitted curve reproduces the anchor points (annual totals within a few %, milestone months matching); the script prints residuals.
