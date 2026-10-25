@@ -161,7 +161,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Goal: `Company` bundle plus parameterized drawing functions; output still a 1×3 OpenAI figure.
 - Tests: diff the regenerated PNG against the current one visually (save the old one first); should be identical.
 
-## Add Anthropic row
+## Add Anthropic row ✅
+
+- Done: `ANTHROPIC` bundle (observed run rates ÷12 and quarters ÷3; targets: end-2024 $850M, end-2025 $9B, end-2026 $26B best case, 2028 $195B reversed at 4%/mo; annual actuals 2024 $0.4B, 2025 $4.6B, 2026 = Q1–Q3 actual + Q4 from the Q3 fit ≈ $51B). `Company.basis_note` adds "(gross basis)" to Anthropic titles/legends; a figure footnote states the gross/net gap (~8–27%). Annual panels share a y-limit; each shows the other company's actuals as a faint gray line. Annual x-axis uses integer year ticks. The $14B Feb 12 point is plotted unlabeled to avoid collision with the end-Feb $19B label. Checked visually: no overlapping labels, zoom windows contain all points.
 
 - Goal: 2×3 figure with the Anthropic row.
 - Tests: run the script; check annotations don't collide (adjustText), zoom windows cover all observed points, the y-limits make sense, and the cross-company overlay is legible.
