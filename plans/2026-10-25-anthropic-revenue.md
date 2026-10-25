@@ -107,7 +107,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Seed leads: Q1 2026 ≈ $1B below OpenAI's $5.7B (The Information); Q2 2026 > $11.5B (WSJ); Anthropic's own funding announcements stating run rate; revenue mix (API vs Claude subscriptions vs Claude Code; top customers like Cursor and GitHub Copilot).
 - Tests: every year 2023 to 2026 has at least one dated figure; each quarter of 2026 has either realized revenue or an ARR snapshot; every bullet has a URL, report date, and type label.
 
-## Research: accounting basis
+## Research: accounting basis ✅
+
+- Done: `anthropic-research/accounting/findings.md` (ACC-1..ACC-12). Anthropic gross, OpenAI net, gap disputed (OpenAI claims ~$8B of $30B run rate in Apr 2026; Reuters: ~16% take on partner sales, ~half of 2025 revenue via partners). Deviation: no subagent tool, single inline round, no leads.md. Conflict: BofA $1.9B 2025 rev share vs Reuters $351M fees (Reuters preferred).
 
 - Goal: `anthropic-research/accounting/` explains how Anthropic books AWS Bedrock and Google Vertex revenue (gross vs net), how OpenAI books Azure revenue, how big the gap is, and any reported net-basis or like-for-like estimates.
 - Seed leads: the Bloomberg/FT reporting that the Axios ~$70B OpenAI figure used Anthropic's gross basis; any reporting on Anthropic's revenue share with Amazon and Google.
