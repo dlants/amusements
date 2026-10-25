@@ -9,6 +9,7 @@ Output: revenue_observed.png
 """
 
 import datetime
+from dataclasses import dataclass
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -22,6 +23,9 @@ DATA = [
     (datetime.date(2025, 12, 1), 2.00, "Dec 2025", "OpenAI Mar 2026 announcement"),
     (datetime.date(2026, 2, 1), 1.90, "Q1 2026", "\\$5.7B/quarter (The Information)"),
     (datetime.date(2026, 3, 1), 2.00, "Mar 2026", "OpenAI \\$122B funding round"),
+    (datetime.date(2026, 5, 1), 6.7 / 3, "Q2 2026", "\\$6.7B/quarter (WSJ)"),
+    (datetime.date(2026, 8, 1), 40 / 12, "Aug 2026", "\\$40B ARR (Bloomberg)"),
+    (datetime.date(2026, 9, 1), 50 / 12, "Sep 2026", "~\\$50B ARR (Bloomberg/FT)"),
 ]
 
 # OpenAI's own committed/internal revenue targets.
@@ -29,19 +33,15 @@ DATA = [
 # assuming 10%/mo growth within the year (the 12 months sum to the annual goal):
 #   annual = dec * sum(1.1^-j for j in 0..11)  =>  dec = annual / S
 # ARR targets are already a monthly run rate x 12, so just divide by 12.
-GROWTH = 0.10
-S = sum((1 + GROWTH) ** -j for j in range(12))
-
-
-def dec_from_annual(annual):
-    return annual / S
+def dec_from_annual(annual, g):
+    return annual / sum((1 + g) ** -j for j in range(12))
 
 
 PROJECTED = [
-    (datetime.date(2025, 12, 1), dec_from_annual(13), "Dec 2025",
+    (datetime.date(2025, 12, 1), dec_from_annual(13, 0.10), "Dec 2025",
      "reversed from \\$13B 2025 target (10%/mo)"),
-    (datetime.date(2026, 12, 1), dec_from_annual(30), "Dec 2026",
-     "reversed from \\$30B 2026 target (10%/mo)"),
+    (datetime.date(2026, 12, 1), 70 / 12, "Dec 2026",
+     "\\$70B+ ARR year-end expectation (Bloomberg)"),
     (datetime.date(2028, 12, 1), 100 / 12, "Dec 2028", "\\$100B ARR target"),
     (datetime.date(2030, 12, 1), 200 / 12, "Dec 2030", "\\$200B ARR target"),
 ]
@@ -64,9 +64,7 @@ def annual_from_dec(dec, g):
     return dec * sum((1 + g) ** -k for k in range(12))
 
 
-OPENAI_ANNUAL_ACTUAL = [(2024, 3.7), (2025, 12.0)]
-OPENAI_ANNUAL_TARGET = [(y, annual_from_dec(dec, g))
-                        for y, dec, g in PROJECTION_MODEL]
+OPENAI_ANNUAL_ACTUAL = [(2024, 3.7), (2025, 13.07)]
 
 # Segment-level annual revenue ($B), more apt comparables for a single fast-
 # scaling product line than whole-company totals. Google segments are from
@@ -91,17 +89,48 @@ COMPARABLES_ANNUAL = {
             (2023, 90.8), (2024, 107.6), (2025, 124.0)],
 }
 
-dates = [d for d, _, _, _ in DATA]
-values = [v for _, v, _, _ in DATA]
-pdates = [d for d, _, _, _ in PROJECTED]
-pvalues = [v for _, v, _, _ in PROJECTED]
+
+@dataclass
+class Company:
+    name: str
+    observed: list[tuple[datetime.date, float, str, str]]
+    targets: list[tuple[datetime.date, float, str, str]]
+    projection_model: list[tuple[int, float, float]]
+    annual_actual: list[tuple[int, float]]
+    zoom_start: datetime.date
+    zoom_end: datetime.date
+
+    @property
+    def annual_target(self):
+        return [(y, annual_from_dec(dec, g)) for y, dec, g in self.projection_model]
 
 
-def draw_curves(ax):
-    ax.plot(dates, values, marker="o", color="#1f6feb", linewidth=2,
-            markersize=7, label="observed")
-    ax.plot(pdates, pvalues, marker="s", color="#d29922", linewidth=2,
-            markersize=7, linestyle="--", label="OpenAI committed targets")
+OPENAI = Company(
+    name="OpenAI",
+    observed=DATA,
+    targets=PROJECTED,
+    projection_model=PROJECTION_MODEL,
+    annual_actual=OPENAI_ANNUAL_ACTUAL,
+    zoom_start=datetime.date(2024, 9, 1),
+    zoom_end=datetime.date(2026, 12, 1),
+)
+
+COMP_COLORS = {
+    "Google Search": "#8250df",
+    "Google Cloud": "#2da44e",
+    "YouTube ads": "#cf222e",
+    "Azure (est.)": "#0a7f84",
+    "AWS": "#6e4b2a",
+}
+
+
+def draw_curves(ax, company: Company):
+    ax.plot([p[0] for p in company.observed], [p[1] for p in company.observed],
+            marker="o", color="#1f6feb", linewidth=2, markersize=7,
+            label="observed")
+    ax.plot([p[0] for p in company.targets], [p[1] for p in company.targets],
+            marker="s", color="#d29922", linewidth=2, markersize=7,
+            linestyle="--", label=f"{company.name} committed targets")
     ax.set_xlabel("Date")
     ax.set_ylabel("Monthly revenue (\\$B)")
     ax.grid(True, alpha=0.3)
@@ -121,57 +150,50 @@ def annotate(ax, points, fmt):
                 expand=(1.3, 1.6))
 
 
-fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(22, 6))
+def draw_row(axes, company: Company, other: Company | None = None):
+    # `other` is reserved for the cross-company overlay in the annual panel.
+    ax1, ax2, ax3 = axes
+    last_observed = max(p[0] for p in company.observed)
 
-# Left: zoom on observed data through March 2026.
-draw_curves(ax1)
-ax1.set_title("Observed monthly revenue (through Mar 2026)")
-ax1.set_xlim(datetime.date(2024, 9, 1), datetime.date(2026, 6, 1))
-ax1.set_ylim(0, max(values) * 1.4)
-ax1.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
-ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-annotate(ax1, DATA, "{label}\n\\${v:.2f}B\n{note}")
+    draw_curves(ax1, company)
+    ax1.set_title(f"Observed monthly revenue (through {last_observed:%b %Y})")
+    ax1.set_xlim(company.zoom_start, company.zoom_end)
+    ax1.set_ylim(0, max(p[1] for p in company.observed) * 1.4)
+    ax1.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    annotate(ax1, company.observed, "{label}\n\\${v:.2f}B\n{note}")
 
-# Right: full timeline including OpenAI's committed targets.
-draw_curves(ax2)
-ax2.set_title("Observed vs OpenAI's committed targets")
-ax2.set_ylim(0, max(pvalues) * 1.2)
-ax2.xaxis.set_major_locator(mdates.YearLocator())
-ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    draw_curves(ax2, company)
+    ax2.set_title(f"Observed vs {company.name}'s committed targets")
+    ax2.set_ylim(0, max(p[1] for p in company.targets) * 1.2)
+    ax2.xaxis.set_major_locator(mdates.YearLocator())
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    annotate(ax2, company.targets, "{label}\n\\${v:.1f}B/mo\n{note}")
 
-comp_colors = {
-    "Google Search": "#8250df",
-    "Google Cloud": "#2da44e",
-    "YouTube ads": "#cf222e",
-    "Azure (est.)": "#1f6feb",
-    "AWS": "#bf8700",
-}
-annotate(ax2, PROJECTED, "{label}\n\\${v:.1f}B/mo\n{note}")
+    # Total annual revenue (not ARR) vs calendar year.
+    ax3.plot([y for y, _ in company.annual_actual],
+             [v for _, v in company.annual_actual],
+             marker="o", color="#1f6feb", linewidth=2.5, markersize=8,
+             label=f"{company.name} (actual/est.)")
+    ax3.plot([y for y, _ in company.annual_target],
+             [v for _, v in company.annual_target],
+             marker="s", color="#d29922", linewidth=2.5, markersize=8,
+             linestyle="--", label=f"{company.name} (annual targets)")
+    for name, series in COMPARABLES_ANNUAL.items():
+        ax3.plot([y for y, _ in series], [v for _, v in series], marker=".",
+                 markersize=6, linewidth=1.5, alpha=0.85,
+                 color=COMP_COLORS[name], label=name)
+    ax3.set_title(f"Annual revenue: {company.name} vs comparable product segments")
+    ax3.set_xlabel("Calendar year")
+    ax3.set_ylabel("Annual revenue (\\$B)")
+    ax3.grid(True, alpha=0.3)
+    ax3.legend(loc="upper left", fontsize=8)
 
-# Right-most: total annual revenue (not ARR) vs calendar year.
-ay = [y for y, _ in OPENAI_ANNUAL_ACTUAL]
-av = [v for _, v in OPENAI_ANNUAL_ACTUAL]
-ax3.plot(ay, av, marker="o", color="#000000", linewidth=2.5,
-         markersize=8, label="OpenAI (actual/est.)")
 
-ty = [y for y, _ in OPENAI_ANNUAL_TARGET]
-tv = [v for _, v in OPENAI_ANNUAL_TARGET]
-ax3.plot(ty, tv, marker="s", color="#000000", linewidth=2.5,
-         markersize=8, linestyle="--", label="OpenAI (annual targets)")
-
-for name, series in COMPARABLES_ANNUAL.items():
-    cy = [y for y, _ in series]
-    cv = [v for _, v in series]
-    ax3.plot(cy, cv, marker=".", markersize=6, linewidth=1.5, alpha=0.85,
-             color=comp_colors[name], label=name)
-
-ax3.set_title("Annual revenue: OpenAI vs comparable product segments")
-ax3.set_xlabel("Calendar year")
-ax3.set_ylabel("Annual revenue (\\$B)")
-ax3.grid(True, alpha=0.3)
-ax3.legend(loc="upper left", fontsize=8)
-
-fig.autofmt_xdate()
-fig.tight_layout()
-fig.savefig("revenue_observed.png", dpi=150)
-print("Wrote revenue_observed.png")
+if __name__ == "__main__":
+    fig, axes = plt.subplots(1, 3, figsize=(22, 6))
+    draw_row(axes, OPENAI)
+    fig.autofmt_xdate()
+    fig.tight_layout()
+    fig.savefig("revenue_observed.png", dpi=150)
+    print("Wrote revenue_observed.png")

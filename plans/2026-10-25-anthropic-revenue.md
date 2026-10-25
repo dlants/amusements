@@ -154,7 +154,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Goal: a fitted intra-year growth rate and a `PROJECTION_MODEL` for Anthropic, documented in `anthropic.md`.
 - Tests: the fitted curve reproduces the anchor points (annual totals within a few %, milestone months matching); the script prints residuals.
 
-## Refactor plotting
+## Refactor plotting ✅
+
+- Done: `Company` dataclass (`annual_target` is a derived property), `OPENAI` bundle, `draw_curves(ax, company)`, `dec_from_annual(annual, g)`, `draw_row(axes, company, other=None)` (`other` unused until the overlay stage), and the figure code sits under `__main__`. The zoom panel title is built from the last observed date. Regenerated PNG matches the old one visually. Pixel diffs are just adjustText jitter, which also shows up between two runs of the same script.
 
 - Goal: `Company` bundle plus parameterized drawing functions; output still a 1×3 OpenAI figure.
 - Tests: diff the regenerated PNG against the current one visually (save the old one first); should be identical.
