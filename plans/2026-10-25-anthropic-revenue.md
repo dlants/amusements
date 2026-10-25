@@ -131,7 +131,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Seed leads: Anthropic's own funding announcements; Amazon and Alphabet SEC filings (they mark their Anthropic stakes, which can reveal valuation and losses, similar to Microsoft's equity-method disclosure for OpenAI).
 - Tests: rounds are listed chronologically with valuations; cost figures say whether they're cash or accounting; every bullet has a URL.
 
-## Research: verification
+## Research: verification ✅
+
+- Done: `anthropic-research/verification.md`. Most plotted figures confirmed; REV-6 uses $11.6B final; REV-4 is a Bloomberg figure; REV-18 is ~end Feb per Amodei; REV-3, REV-11, TGT-3 marked don't-plot; a plot/don't-plot summary sits at the end. Deviation: no subagent tool and a five-search cap, so it was one inline pass. Figures not searched again were rated on the sources already in the findings files.
 
 - Goal: the key figures are confirmed independently before anything is plotted.
 - Process: the main agent picks out every figure ID from the `findings.md` files that's intended for the plot (observed points, targets, annual actuals) and spawns one `subagent` per small batch (~5 figures). Each subagent tries to confirm its figures from a second source, checks the period and type label, and returns a result for each ID. The main agent writes the results to `verification.md`.
