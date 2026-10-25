@@ -139,7 +139,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Process: the main agent picks out every figure ID from the `findings.md` files that's intended for the plot (observed points, targets, annual actuals) and spawns one `subagent` per small batch (~5 figures). Each subagent tries to confirm its figures from a second source, checks the period and type label, and returns a result for each ID. The main agent writes the results to `verification.md`.
 - Tests: every plotted figure is marked confirmed, or kept with an explicit "single source" or "disputed" note.
 
-## Research: synthesis into anthropic.md
+## Research: synthesis into anthropic.md ✅
+
+- Done: `anthropic.md` written from the findings and verification files (verification corrections applied: Q2 2026 $11.6B, $19B dated ~end Feb, don't-plot items flagged inline). It adds an "Accounting basis" section, and the 2026 check-in compares against OpenAI's Q1/Q2 figures already in `openai.md`. Scratch directory deleted. The ~$110B end-2026 investor estimate is filed under Projections and labeled third-party.
 
 - Goal: `anthropic.md` written in the same structure as `openai.md` (Source Timeline, Observed Revenue split into actuals and ARR snapshots, Funding & Valuation, Expenses & Losses, Commitments, Projections, Accounting basis, 2026 check-in comparing with OpenAI).
 - Process: the main agent writes this itself from the `findings.md` files and `verification.md` (no subagent, so the voice and structure stay consistent). Unconfirmed figures that are kept get their "single source" or "disputed" note inline. Delete the scratch directory once everything is carried over.
