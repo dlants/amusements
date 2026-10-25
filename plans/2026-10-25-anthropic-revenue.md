@@ -115,7 +115,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Seed leads: the Bloomberg/FT reporting that the Axios ~$70B OpenAI figure used Anthropic's gross basis; any reporting on Anthropic's revenue share with Amazon and Google.
 - Tests: the scratch file states a clear answer (or an explicit "unknown") for each of: Anthropic's basis, OpenAI's basis, and the estimated size of the gap; every claim is sourced.
 
-## Research: targets and projections
+## Research: targets and projections ✅
+
+- Done: `anthropic-research/targets/findings.md` (TGT-1..TGT-12), with each past-due target checked against REV IDs. Every dated target so far was hit or beaten; break-even slipped 2027 to 2028. Deviation: no subagent tool, single inline round, no leads.md. Gaps: no base case for the Dec 2025 or Aug 2026 forecasts, no 2025 cash-burn actual.
 
 - Goal: `anthropic-research/targets/` covers internal base/bull revenue forecasts for 2025 to 2028+, ARR targets, break-even year, cash burn projections, and whether earlier targets were hit or missed.
 - Seed leads: The Information and Reuters reporting on Anthropic investor forecasts; statements by Dario Amodei or CFO Krishna Rao on targets.
