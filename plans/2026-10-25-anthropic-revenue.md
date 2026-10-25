@@ -168,7 +168,9 @@ Each of the four research stages below follows the research procedure in the Des
 - Goal: 2×3 figure with the Anthropic row.
 - Tests: run the script; check annotations don't collide (adjustText), zoom windows cover all observed points, the y-limits make sense, and the cross-company overlay is legible.
 
-## Post update
+## Post update ✅
+
+- Done: sibling post `posts/anthropic-numbers.md` (draft) with a gross/net section up front, one sourced bullet per `ANTHROPIC_DATA` and `ANTHROPIC_PROJECTED` point, plus the projection model and annual actuals. Superseded targets and unsourced run rates are listed as not plotted. Build passes. `tsc` has an existing error in `src/render/page.tsx:121` that this stage didn't cause and didn't touch; there's no test or lint script.
 
 - Goal: `posts/openai-numbers.md` (or a sibling `anthropic-numbers.md`) explains each Anthropic data point and the gross/net caveat.
 - Tests: every point in the Anthropic `observed`/`targets` lists has a matching bullet with a source.
