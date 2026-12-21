@@ -28,6 +28,13 @@ Every source cited in this note, ordered by when it reported. For each: who repo
 - **2026 — Ed Zitron / Where's Your Ed At** (secondary): Q1 2026 adjusted operating margin ~-122% (losing ~$1.22 per $1 revenue); on track for ~$30B 2026 revenue implying >$36B losses; WAU hit 920M in Feb but Q1 average 905M (missed the 1B-in-2025 expectation); paying customers ~55M at end of Q1, up from ~47M. [source](https://www.wheresyoured.at/news-openai-had-a-negative-122-operating-margin-in-q1-2026-and-chatgpt-growth-has-stalled/)
 - **April 27 2026 — Wall Street Journal (via CNBC)** (secondary, sources familiar): OpenAI has missed its own internal revenue and user-growth projections; CFO Sarah Friar warned the company could struggle to fund future compute deals if growth doesn't accelerate and is pushing cost cuts. OpenAI called it "ridiculous." AI-infra stocks dropped (Oracle -4%, Broadcom -4%, AMD -3%, Nvidia -1%). [source](https://www.cnbc.com/2026/04/28/openais-revenue-growth-estimates-fall-short-report.html)
 - **2026 — Investing.com** (secondary): Anthropic annualized revenue near $45B vs OpenAI ~$25B (Feb figure); Anthropic raising at up to $950B valuation vs OpenAI's $852B. [source](https://www.investing.com/analysis/the-ai-token-pricing-crisis-behind-openai-and-anthropics-revenue-race-200680777)
+- **June 2026 — Fortune (leaked audited accounts)** (secondary, citing leaked primary docs): 2025 revenue $13.07B; 2025 net loss $38.5B. [source](https://finance.yahoo.com/technology/ai/articles/anthropic-surpasses-openai-q2-revenue-121706311.html)
+- **Aug 18 2026 — Wall Street Journal** (secondary, people familiar): Q2 2026 revenue $6.7B, up 18% from Q1; operating loss $12.3B, up from $9.3B in Q1; Anthropic's Q2 revenue (>$11.5B) topped OpenAI's for the first time. CFO Sarah Friar told employees July ARR already exceeded the Q2 total. [source](https://aiweekly.co/alerts/wsj-openai-q2-revenue-grew-18-qoq-to-67b-as-operating-margin-sank-further) [source](https://finance.yahoo.com/technology/ai/articles/anthropic-surpasses-openai-q2-revenue-121706311.html)
+- **Aug 2026 — Bloomberg** (secondary): annualized run rate topped $40B, with July up >20% month over month. [source](https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-nears-70-billion-amid-enterprise-growth/)
+- **Sept 18 2026 — Financial Times** (secondary, July 2026 company presentation prepared for a compute deal): revenue ~$36B in 2026 rising to $350B in 2030, ~$840B cumulative 2026–2030; negative free cash flow of $278B over 2026–2030; ~$856B compute/infrastructure spend through 2030. Supersedes the Feb 2026 plan (CNBC/Bloomberg: >$280B in 2030). Intermediate years not reported. [source](https://www.investing.com/news/economy-news/openai-expects-to-burn-through-almost-280-billion-by-2030-ft-reports-4907970) [source](https://fortune.com/2026/02/20/openai-revenue-forecast-280-billion-2030-capex-sam-altman/)
+- **Sept 29 2026 — Axios / Reuters** (secondary, unnamed sources): ARR nearing $70B, up >70% since start of Q3. Later shown to be an investor recalculation on Anthropic's gross-of-cloud-partner basis. [source](https://www.investing.com/news/stock-market-news/openais-annual-recurring-revenue-nears-70-billion-axios-reports-4923088)
+- **Oct 8 2026 — Bloomberg / Financial Times** (secondary, figures OpenAI shared with investors during fundraising): ARR ~$50B at end of September; OpenAI expects $70B+ ARR by end of 2026; raising $30B+ at a $1.4T pre-money valuation. [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html) [source](https://finance.yahoo.com/technology/article/openais-annualized-revenue-20-billion-lower-than-prior-investor-estimates-174058048.html)
+- **2026 — Financial Times** (secondary, company presentation): internal 2026 revenue forecast ~$36B. [source](https://explodingtopics.com/blog/openai-revenue)
 
 ### Background / aggregator sources (no single report date)
 
@@ -57,7 +64,9 @@ Actual reported revenue figures (not ARR, not projections). Where a source repor
 - **H1 2025 (Jan–June):** $4.3B — The Information, from shareholder documents. [source](https://www.theinformation.com/articles/openais-first-half-results-4-3-billion-sales-2-5-billion-cash-burn)
 - **July 2025 (month):** first $1B revenue month — saastr / The Information. [source](https://www.saastr.com/openai-crosses-12-billion-arr-the-3-year-sprint-that-redefined-whats-possible-in-scaling-software/)
 - **Dec 2025 (month):** ~$2B/month run rate — OpenAI, March 2026 funding announcement. [source](https://openai.com/index/accelerating-the-next-phase-ai/)
+- **2025 (full year):** $13.07B — audited financial documents (via Fortune). [source](https://finance.yahoo.com/technology/ai/articles/anthropic-surpasses-openai-q2-revenue-121706311.html)
 - **Q1 2026:** $5.7B (~$1.9B/month) — The Information, sources familiar with financials. [source](https://www.theinformation.com/articles/openai-held-1-billion-revenue-lead-anthropic-first-quarter)
+- **Q2 2026:** $6.7B (~$2.23B/month) — WSJ. [source](https://aiweekly.co/alerts/wsj-openai-q2-revenue-grew-18-qoq-to-67b-as-operating-margin-sank-further)
 
 **ARR snapshots (one month × 12, reported by OpenAI/CFO Sarah Friar unless noted):**
 
@@ -66,6 +75,8 @@ Actual reported revenue figures (not ARR, not projections). Where a source repor
 - **July 2025:** crossed $12B ARR — saastr. [source](https://www.saastr.com/openai-crosses-12-billion-arr-the-3-year-sprint-that-redefined-whats-possible-in-scaling-software/)
 - **2025 (exit):** $20B+ ARR. [source](https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/)
 - **Feb 2026:** ~$25B ARR (per Investing.com, vs Anthropic ~$45B). [source](https://www.investing.com/analysis/the-ai-token-pricing-crisis-behind-openai-and-anthropics-revenue-race-200680777)
+- **Aug 2026:** $40B+ ARR — Bloomberg. [source](https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-nears-70-billion-amid-enterprise-growth/)
+- **Sept 2026 (end):** ~$50B ARR — Bloomberg / FT, from figures shared with investors (not the ~$70B Axios figure, which used Anthropic's gross accounting). [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html)
 
 ## Funding & Valuation
 
@@ -432,6 +443,16 @@ The hard part the note flagged (doubling the monthly run rate from $1.6B to $3.8
 
 Per The Information, the $5.7B Q1 2026 revenue was driven mainly by the Codex coding agent, enterprise sales growth, and early ChatGPT advertising. [source](https://news.futunn.com/en/post/73488898/openai-reported-first-quarter-revenue-of-nearly-5-7-billion)
 **Anthropic has reportedly passed OpenAI on ARR.** Anthropic's annualized revenue approached $45B versus OpenAI's ~$25B (February figure), and Anthropic is raising at a valuation of up to $950B, ahead of OpenAI's $852B. [source](https://www.investing.com/analysis/the-ai-token-pricing-crisis-behind-openai-and-anthropics-revenue-race-200680777)
+
+## 2026 check-in (as of October 2026)
+
+The spring flatline was a real stall of roughly five months (run rate near $25B ARR from February through spring), followed by a sharp reacceleration starting in July:
+
+- Q2 2026 revenue was $6.7B, up 18% from Q1, with the operating loss widening to $12.3B. [source](https://finance.yahoo.com/technology/ai/articles/anthropic-surpasses-openai-q2-revenue-121706311.html)
+- Run rate passed $40B in August and reached ~$50B (~$4.2B/month) at end of September. [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html)
+- That already exceeds the projection model's Dec 2026 point ($3.8B/month). OpenAI now expects $70B+ ARR (~$5.8B/month) by year-end. [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html)
+- 2025 actual revenue came in at $13.07B (audited), above this note's ~$12.1B estimate, so the Dec 2025 starting point of $1.6B/month was likely low. [source](https://finance.yahoo.com/technology/ai/articles/anthropic-surpasses-openai-q2-revenue-121706311.html)
+- Anthropic still leads: its Q2 revenue was over $11.5B. [source](https://explodingtopics.com/blog/openai-revenue)
 
 ## Full financial picture (Beginning of 2026)
 

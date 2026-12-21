@@ -15,6 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.ticker
+import numpy as np
 from adjustText import adjust_text
 
 # (date, monthly revenue in $B, label, source-note)
@@ -38,34 +39,28 @@ def dec_from_annual(annual, g):
     return annual / sum((1 + g) ** -j for j in range(12))
 
 
+_JULY26_G = (350 / 36) ** (1 / 48) - 1
 PROJECTED = [
     (datetime.date(2025, 12, 1), dec_from_annual(13, 0.10), "Dec 2025",
-     "reversed from \\$13B 2025 target (10%/mo)"),
+     "reversed from \\$13B 2025 target (10%/mo)", datetime.date(2025, 7, 1)),
     (datetime.date(2026, 12, 1), 70 / 12, "Dec 2026",
-     "\\$70B+ ARR year-end expectation (Bloomberg)"),
-    (datetime.date(2028, 12, 1), 100 / 12, "Dec 2028", "\\$100B ARR target"),
-    (datetime.date(2030, 12, 1), 200 / 12, "Dec 2030", "\\$200B ARR target"),
+     "\\$70B+ ARR year-end expectation (Bloomberg)", datetime.date(2026, 10, 8)),
+    (datetime.date(2028, 12, 1), 100 / 12, "Dec 2028", "\\$100B ARR target", datetime.date(2025, 7, 1)),
+    (datetime.date(2030, 12, 1), 200 / 12, "Dec 2030", "\\$200B ARR target", datetime.date(2025, 7, 1)),
+    # July 2026 plan (FT): $36B in 2026, $350B in 2030, full-year revenue.
+    # Reversed at the plan's own implied growth (36 -> 350 over 4 years).
+    (datetime.date(2026, 12, 1), dec_from_annual(36, _JULY26_G), "Dec 2026",
+     "reversed from \\$36B 2026 plan (FT)", datetime.date(2026, 7, 1)),
+    (datetime.date(2030, 12, 1), dec_from_annual(350, _JULY26_G), "Dec 2030",
+     "reversed from \\$350B 2030 plan (FT)", datetime.date(2026, 7, 1)),
 ]
-
-# Projected model from openai.md: (year, Dec monthly run rate $B, MoM growth).
-# Annual revenue for a year = sum of that year's 12 monthly revenues, reversed
-# from the December run rate using the per-year growth rate (not ARR, which is
-# just Dec x 12).
-PROJECTION_MODEL = [
-    (2025, 1.6, 0.100),
-    (2026, 3.8, 0.047),
-    (2027, 5.8, 0.032),
-    (2028, 8.3, 0.030),
-    (2029, 11.8, 0.029),
-    (2030, 16.7, 0.029),
-]
-
-
-def annual_from_dec(dec, g):
-    return dec * sum((1 + g) ** -k for k in range(12))
-
 
 OPENAI_ANNUAL_ACTUAL = [(2024, 3.7), (2025, 13.07)]
+# Latest committed full-year revenue plan: July 2026 presentation reported by
+# the FT (Sep 18 2026). Intermediate years weren't reported (only ~$840B
+# cumulative 2026-2030), so they aren't plotted.
+OPENAI_ANNUAL_COMMITTED = [(2026, 36, "July 2026 plan (FT)"),
+                           (2030, 350, "July 2026 plan (FT)")]
 
 # Segment-level annual revenue ($B), more apt comparables for a single fast-
 # scaling product line than whole-company totals. Google segments are from
@@ -95,31 +90,48 @@ COMPARABLES_ANNUAL = {
 class Company:
     name: str
     observed: list[tuple[datetime.date, float, str, str]]
-    targets: list[tuple[datetime.date, float, str, str]]
-    projection_model: list[tuple[int, float, float]]
+    targets: list[tuple[datetime.date, float, str, str, datetime.date]]
+    # (year, full-year revenue $B, note): only years the company has
+    # committed to with investors; no interpolated or extrapolated years.
+    annual_committed: list[tuple[int, float, str]]
     annual_actual: list[tuple[int, float]]
     zoom_start: datetime.date
     zoom_end: datetime.date
+    color: str
     basis_note: str = ""
 
     @property
-    def annual_target(self):
-        return [(y, annual_from_dec(dec, g)) for y, dec, g in self.projection_model]
+    def prediction_curves(self):
+        """One polyline per prediction: the observed run rate on the day it
+        was made, then each of its targets in date order."""
+        obs = sorted(self.observed)
+        ox = [mdates.date2num(p[0]) for p in obs]
+        oy = [p[1] for p in obs]
+        curves = []
+        for made in sorted({t[4] for t in self.targets}):
+            start = float(np.interp(mdates.date2num(made), ox, oy))
+            pts = sorted((t[0], t[1]) for t in self.targets if t[4] == made)
+            curves.append([(made, start)] + pts)
+        return curves
+
 
 
 OPENAI = Company(
     name="OpenAI",
     observed=DATA,
     targets=PROJECTED,
-    projection_model=PROJECTION_MODEL,
+    annual_committed=OPENAI_ANNUAL_COMMITTED,
     annual_actual=OPENAI_ANNUAL_ACTUAL,
     zoom_start=datetime.date(2024, 9, 1),
+    color="#1f6feb",
     zoom_end=datetime.date(2026, 12, 1),
 )
 
 # Anthropic, gross basis (books AWS Bedrock / Google Vertex sales gross, while
 # OpenAI books Azure net). Sources in anthropic.md "Observed Revenue".
 ANTHROPIC_DATA = [
+    # Unlabeled: before the zoom window; anchors the Dec 2023 prediction.
+    (datetime.date(2023, 9, 1), 0.1 / 12, "", ""),
     (datetime.date(2025, 1, 1), 1 / 12, "Jan 2025", "~\\$1B run rate (Anthropic)"),
     (datetime.date(2025, 5, 1), 0.787 / 3, "Q2 2025", "\\$787M/quarter (Bloomberg)"),
     (datetime.date(2025, 8, 1), 5 / 12, "Aug 2025", ">\\$5B run rate (Anthropic)"),
@@ -134,19 +146,12 @@ ANTHROPIC_DATA = [
     (datetime.date(2026, 7, 31), 65 / 12, "Jul 2026", ">\\$65B run rate (Bloomberg/CNBC)"),
     (datetime.date(2026, 8, 15), 16.8 / 3, "Q3 2026", "\\$16.8B/quarter"),
 ]
-ANTHROPIC_PROJECTION_MODEL = [
-    (2026, 6.4, 0.033),
-    (2027, 12.5, 0.057),
-    (2028, 20.0, 0.040),
-    (2029, 27.9, 0.028),
-    (2030, 35.2, 0.020),
-]
 ANTHROPIC_PROJECTED = [
-    (datetime.date(2024, 12, 1), 0.85 / 12, "Dec 2024", ">\\$850M run rate target (Dec 2023)"),
-    (datetime.date(2025, 12, 1), 9 / 12, "Dec 2025", "\\$9B run rate target (Oct 2025)"),
-    (datetime.date(2026, 12, 1), 26 / 12, "Dec 2026", "\\$26B best-case run rate (Oct 2025)"),
+    (datetime.date(2024, 12, 1), 0.85 / 12, "Dec 2024", ">\\$850M run rate target (Dec 2023)", datetime.date(2023, 12, 1)),
+    (datetime.date(2025, 12, 1), 9 / 12, "Dec 2025", "\\$9B run rate target (Oct 2025)", datetime.date(2025, 10, 1)),
+    (datetime.date(2026, 12, 1), 26 / 12, "Dec 2026", "\\$26B best-case run rate (Oct 2025)", datetime.date(2025, 10, 1)),
     (datetime.date(2028, 12, 1), dec_from_annual(195, 0.040), "Dec 2028",
-     "reversed from \\$190-200B 2028 target (4%/mo)"),
+     "reversed from \\$190-200B 2028 target (4%/mo)", datetime.date(2026, 8, 17)),
 ]
 # 2026 = actual Q1-Q3 plus Q4 extrapolated from the Q3 fit (3.3%/mo from the
 # \$65B end-July run rate); see anthropic.md "Growth fit".
@@ -159,10 +164,11 @@ ANTHROPIC = Company(
     name="Anthropic",
     observed=ANTHROPIC_DATA,
     targets=ANTHROPIC_PROJECTED,
-    projection_model=ANTHROPIC_PROJECTION_MODEL,
+    annual_committed=[(2028, 195, "\\$190-200B 2028 forecast (Reuters, Aug 2026)")],
     annual_actual=ANTHROPIC_ANNUAL_ACTUAL,
     zoom_start=datetime.date(2024, 11, 1),
     zoom_end=datetime.date(2026, 12, 1),
+    color="#e8710a",
     basis_note=" (gross basis)",
 )
 COMP_COLORS = {
@@ -176,87 +182,148 @@ COMP_COLORS = {
 
 def draw_curves(ax, company: Company):
     ax.plot([p[0] for p in company.observed], [p[1] for p in company.observed],
-            marker="o", color="#1f6feb", linewidth=2, markersize=7,
-            label="observed")
-    ax.plot([p[0] for p in company.targets], [p[1] for p in company.targets],
-            marker="s", color="#d29922", linewidth=2, markersize=7,
-            linestyle="--", label=f"{company.name} committed targets")
+            marker="o", color=company.color, linewidth=2, markersize=7,
+            label=f"{company.name}{company.basis_note} observed")
+    for i, curve in enumerate(company.prediction_curves):
+        ax.plot([p[0] for p in curve], [p[1] for p in curve],
+                color=company.color, alpha=0.6, linewidth=2, linestyle="--",
+                label=f"{company.name} committed targets" if i == 0 else None)
+        ax.plot([p[0] for p in curve[1:]], [p[1] for p in curve[1:]],
+                marker="s", color=company.color, alpha=0.6, markersize=7,
+                linestyle="none")
     ax.set_xlabel("Date")
     ax.set_ylabel("Monthly revenue (\\$B)")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
 
 
-def annotate(ax, points, fmt):
-    texts = []
-    for d, v, label, note in points:
+def densify(points, n=40):
+    """Sample points along a polyline so adjustText can steer labels off it."""
+    xs, ys = [], []
+    nums = [(mdates.date2num(p[0]), p[1]) for p in points]
+    for (x0, y0), (x1, y1) in zip(nums, nums[1:]):
+        for k in range(n):
+            t = k / n
+            xs.append(x0 + (x1 - x0) * t)
+            ys.append(y0 + (y1 - y0) * t)
+    xs.append(nums[-1][0])
+    ys.append(nums[-1][1])
+    return xs, ys
+
+
+def annotate(ax, points, fmt, avoid=(), colors=None):
+    """`avoid` is a list of polylines (lists of (date, value, ...)) that labels
+    should not cover; the labeled points themselves are always avoided."""
+    texts, tx, ty = [], [], []
+    for i, (d, v, label, note) in enumerate(points):
         if not label:
             continue
-        texts.append(ax.text(mdates.date2num(d), v,
-                             fmt.format(label=label, v=v, note=note),
-                             ha="center", fontsize=7))
-    adjust_text(texts, ax=ax,
+        x = mdates.date2num(d)
+        texts.append(ax.text(x, v, fmt.format(label=label, v=v, note=note),
+                             ha="center", fontsize=7,
+                             color=colors[i] if colors else "black"))
+        tx.append(x)
+        ty.append(v)
+    ax_, ay_ = list(tx), list(ty)
+    for line in avoid:
+        lx, ly = densify(line)
+        ax_ += lx
+        ay_ += ly
+    adjust_text(texts, x=ax_, y=ay_, target_x=tx, target_y=ty, ax=ax,
                 arrowprops=dict(arrowstyle="-", color="gray", lw=0.5),
-                expand=(1.3, 1.6))
+                expand=(1.3, 1.6), force_static=(0.4, 0.8),
+                force_explode=(0.3, 1.0))
 
 
-def draw_row(axes, company: Company, other: Company | None = None):
-    ax1, ax2, ax3 = axes
+def draw_observed(ax, company: Company):
     last_observed = max(p[0] for p in company.observed)
+    draw_curves(ax, company)
+    ax.set_title(f"{company.name}{company.basis_note}: observed monthly revenue (through {last_observed:%b %Y})")
+    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    annotate(ax, company.observed, "{label}\n\\${v:.2f}B\n{note}",
+             avoid=[company.observed, company.targets])
 
-    draw_curves(ax1, company)
-    ax1.set_title(f"{company.name}{company.basis_note}: observed monthly revenue (through {last_observed:%b %Y})")
-    ax1.set_xlim(company.zoom_start, company.zoom_end)
-    ax1.set_ylim(0, max(p[1] for p in company.observed) * 1.4)
-    ax1.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
-    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    annotate(ax1, company.observed, "{label}\n\\${v:.2f}B\n{note}")
 
-    draw_curves(ax2, company)
-    ax2.set_title(f"{company.name}{company.basis_note}: observed vs {company.name}'s committed targets")
-    ax2.set_ylim(0, max(p[1] for p in company.targets) * 1.2)
-    ax2.xaxis.set_major_locator(mdates.YearLocator())
-    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    annotate(ax2, company.targets, "{label}\n\\${v:.1f}B/mo\n{note}")
+def draw_targets(ax, companies: list[Company]):
+    for company in companies:
+        draw_curves(ax, company)
+    ax.set_title("Observed vs committed targets: OpenAI and Anthropic")
+    ax.xaxis.set_major_locator(mdates.YearLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    # One annotate call so adjustText sees both companies' labels at once.
+    annotate(ax, [(d, v, f"{c.name} {label}", note)
+                  for c in companies for d, v, label, note, _ in c.targets],
+             "{label}\n\\${v:.1f}B/mo\n{note}",
+             avoid=[c.observed for c in companies]
+             + [curve for c in companies for curve in c.prediction_curves],
+             colors=[c.color for c in companies for _ in c.targets])
 
-    # Total annual revenue (not ARR) vs calendar year.
-    ax3.plot([y for y, _ in company.annual_actual],
-             [v for _, v in company.annual_actual],
-             marker="o", color="#1f6feb", linewidth=2.5, markersize=8,
-             label=f"{company.name} (actual/est.)")
-    ax3.plot([y for y, _ in company.annual_target],
-             [v for _, v in company.annual_target],
-             marker="s", color="#d29922", linewidth=2.5, markersize=8,
-             linestyle="--", label=f"{company.name} (annual targets)")
-    if other is not None:
-        ax3.plot([y for y, _ in other.annual_actual],
-                 [v for _, v in other.annual_actual],
-                 marker="o", color="gray", linewidth=1.5, alpha=0.4,
-                 label=f"{other.name}{other.basis_note} (actual/est.)")
+
+def draw_annual(ax, companies: list[Company]):
+    """Total annual revenue (not ARR) vs calendar year."""
     for name, series in COMPARABLES_ANNUAL.items():
-        ax3.plot([y for y, _ in series], [v for _, v in series], marker=".",
-                 markersize=6, linewidth=1.5, alpha=0.85,
-                 color=COMP_COLORS[name], label=name)
-    ax3.set_title(f"Annual revenue: {company.name}{company.basis_note} vs comparable product segments")
-    ax3.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-    ax3.set_xlabel("Calendar year")
-    ax3.set_ylabel("Annual revenue (\\$B)")
-    ax3.grid(True, alpha=0.3)
-    ax3.legend(loc="upper left", fontsize=8)
+        ax.plot([y for y, _ in series], [v for _, v in series], marker=".",
+                markersize=6, linewidth=1.5, alpha=0.6,
+                color=COMP_COLORS[name], label=name)
+    for company in companies:
+        ax.plot([y for y, _ in company.annual_actual],
+                [v for _, v in company.annual_actual],
+                marker="o", color=company.color, linewidth=2.5, markersize=8,
+                label=f"{company.name}{company.basis_note} (actual/est.)")
+        # Dashed from the latest actual/estimate to each committed year.
+        curve = company.annual_actual[-1:] + [(y, v) for y, v, _ in company.annual_committed]
+        ax.plot([y for y, _ in curve], [v for _, v in curve],
+                color=company.color, alpha=0.6, linewidth=2.5, linestyle="--")
+        ax.plot([y for y, _, _ in company.annual_committed],
+                [v for _, v, _ in company.annual_committed],
+                marker="s", color=company.color, alpha=0.6, markersize=8,
+                linestyle="none", label=f"{company.name} committed annual revenue")
+        for y, v, note in company.annual_committed:
+            ax.annotate(f"\\${v:.0f}B\n{note}", (y, v), textcoords="offset points",
+                        xytext=(-8, 0), ha="right", va="center", fontsize=8,
+                        color=company.color)
+    ax.set_title("Annual revenue: OpenAI and Anthropic vs comparable product segments")
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.set_xlabel("Calendar year")
+    ax.set_ylabel("Annual revenue (\\$B)")
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="upper left", fontsize=9)
 
 
 if __name__ == "__main__":
-    fig, axes = plt.subplots(2, 3, figsize=(22, 12))
-    draw_row(axes[0], OPENAI, ANTHROPIC)
-    draw_row(axes[1], ANTHROPIC, OPENAI)
-    annual_max = max(ax.get_ylim()[1] for ax in axes[:, 2])
-    for ax in axes[:, 2]:
-        ax.set_ylim(0, annual_max)
+    companies = [OPENAI, ANTHROPIC]
+    fig = plt.figure(figsize=(22, 20))
+    gs = fig.add_gridspec(3, 2, height_ratios=(1, 1, 1.2))
+    observed_axes = [fig.add_subplot(gs[0, 0])]
+    observed_axes.append(fig.add_subplot(gs[0, 1], sharex=observed_axes[0],
+                                         sharey=observed_axes[0]))
+    target_ax = fig.add_subplot(gs[1, :])
+    annual_ax = fig.add_subplot(gs[2, :])
+
+    # Limits are set before drawing so adjustText places labels against the
+    # final axes.
+    observed_axes[0].set_xlim(min(c.zoom_start for c in companies),
+                              max(c.zoom_end for c in companies))
+    observed_axes[0].set_ylim(
+        0, max(p[1] for c in companies for p in c.observed) * 1.4)
+    target_ax.set_ylim(
+        0, max(p[1] for c in companies for p in c.targets) * 1.2)
+    target_ax.set_xlim(
+        min([p[0] for c in companies for p in c.observed + c.targets]
+            + [t[4] for c in companies for t in c.targets]),
+        datetime.date(2031, 6, 1))
+
+    for ax, company in zip(observed_axes, companies):
+        draw_observed(ax, company)
+    draw_targets(target_ax, companies)
+    draw_annual(annual_ax, companies)
+
     fig.text(0.5, 0.005, "Anthropic books cloud-partner (AWS Bedrock, Google "
              "Vertex) sales gross; OpenAI books Azure net. Anthropic figures "
              "are likely ~8-27% higher than on OpenAI's basis.",
              ha="center", fontsize=9, style="italic")
-    for ax in axes.flat:
+    for ax in fig.axes:
         plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
     fig.tight_layout(rect=(0, 0.02, 1, 1))
     fig.savefig("revenue_observed.png", dpi=150)

@@ -16,6 +16,9 @@ These are realized monthly revenue (or run-rate) figures, not ARR and not projec
 - **Dec 2025 — \$2.00B/mo.** Run rate from OpenAI's March 2026 funding announcement. [source](https://openai.com/index/accelerating-the-next-phase-ai/)
 - **Q1 2026 — \$1.90B/mo.** Derived from The Information's \$5.7B Q1 2026 figure ÷ 3. [source](https://www.theinformation.com/articles/openai-held-1-billion-revenue-lead-anthropic-first-quarter)
 - **Mar 2026 — \$2.00B/mo.** Stated in OpenAI's \$122B funding round announcement. [source](https://openai.com/index/accelerating-the-next-phase-ai/)
+- **Q2 2026 — \$2.23B/mo.** Derived from the WSJ's \$6.7B Q2 2026 figure ÷ 3 (up 18% from Q1). [source](https://aiweekly.co/alerts/wsj-openai-q2-revenue-grew-18-qoq-to-67b-as-operating-margin-sank-further)
+- **Aug 2026 — \$3.33B/mo.** Derived from Bloomberg's report of a \$40B+ annualized run rate ÷ 12. [source](https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-nears-70-billion-amid-enterprise-growth/)
+- **Sep 2026 — \$4.17B/mo.** Derived from ~\$50B annualized at end of September (figures OpenAI shared with investors, per Bloomberg and the FT) ÷ 12. An earlier Axios report of ~\$70B used investors' recalculation on Anthropic's gross-of-cloud-partner basis and is not used here. [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html)
 
 ## Where the 10%/month growth rate comes from
 
@@ -31,12 +34,12 @@ The script rounds 10.4% down to a flat **10%** as a round number for the intra-y
 
 ## OpenAI's committed targets (`PROJECTED`)
 
-Two of these are reverse-engineered from full-year revenue goals, and two are ARR targets.
+One of these is reverse-engineered from a full-year revenue goal, and three are ARR targets.
 
 The full-year goals are converted to a December monthly run rate by assuming 10%/mo growth within the year, so the 12 months sum to the annual goal: `dec = annual / S` where `S = sum(1.1^-j for j in 0..11)`.
 
 - **Dec 2025 — reversed from the \$13B 2025 revenue target.** The \$13B target is from WSJ-reported internal documents. [source](https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/)
-- **Dec 2026 — reversed from the \$30B 2026 revenue target.** ~\$30B for 2026 per reporting on Q1 2026 trajectory. [source](https://www.wheresyoured.at/news-openai-had-a-negative-122-operating-margin-in-q1-2026-and-chatgpt-growth-has-stalled/)
+- **Dec 2026 — \$70B ARR ÷ 12 = \$5.83B/mo.** OpenAI expects to reach or exceed \$70B annualized by end of 2026, per Bloomberg (Oct 2026). This replaces an earlier ~\$30B 2026 revenue estimate; the FT separately reports an internal ~\$36B 2026 revenue forecast. [source](https://finance.yahoo.com/technology/ai/articles/openai-expects-70-billion-annualized-014338719.html) [source](https://explodingtopics.com/blog/openai-revenue)
 - **Dec 2028 — \$100B ARR ÷ 12 = \$8.33B/mo.** Internal target of \$100B ARR by end-2028. [source](https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/)
 - **Dec 2030 — \$200B ARR ÷ 12 = \$16.67B/mo.** Internal target of \$200B ARR by end-2030. [source](https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/)
 
@@ -58,7 +61,7 @@ Annual revenue for each year is computed as the sum of that year's 12 monthly re
 ## OpenAI annual revenue (`OPENAI_ANNUAL_ACTUAL`)
 
 - **2024 — \$3.7B actual.** Implied by The Information: H1 2025 revenue (\$4.3B) was "16% more than all of 2024." [source](https://www.theinformation.com/articles/openais-first-half-results-4-3-billion-sales-2-5-billion-cash-burn)
-- **2025 — \$12.0B actual/est.** From the month-by-month model in `openai.md` (~10.4%/mo growth from a \$500M Dec 2024 base), which sums to ~\$12.1B.
+- **2025 — \$13.07B actual.** From audited financial documents (which also show a \$38.5B net loss). Our earlier month-by-month model estimated ~\$12.1B. [source](https://finance.yahoo.com/technology/ai/articles/anthropic-surpasses-openai-q2-revenue-121706311.html)
 
 `OPENAI_ANNUAL_TARGET` is computed from `PROJECTION_MODEL` by summing each year's reversed monthly revenues.
 
