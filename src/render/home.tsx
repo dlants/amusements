@@ -17,6 +17,7 @@ const FEATURED_SHORT_URLS = new Set<string>([
   "sports-gene",
   "mystery",
   "agi-not-imminent",
+  "intents",
 ]);
 
 const css = stylesheet({

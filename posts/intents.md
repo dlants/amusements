@@ -3,7 +3,6 @@ title: Developing with intents
 shortUrl: intents
 publishDate: "2026-12-23"
 tags: ["tech"]
-featured: true
 ---
 
 # Motivation
