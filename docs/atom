@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://dlants.me</id>
     <title>dlants.me</title>
-    <updated>2026-10-25T17:07:34.981Z</updated>
+    <updated>2026-12-24T05:49:09.983Z</updated>
     <generator>awesome</generator>
     <author>
         <name>Denis Lantsman</name>
@@ -20,6 +20,19 @@
     <category term="Training"/>
     <category term="Tech"/>
     <category term="Ed-Tech"/>
+    <entry>
+        <title type="html"><![CDATA[Developing with intents]]></title>
+        <id>intents</id>
+        <link href="https://dlants.me/intents.html?ref=rss"/>
+        <updated>2026-12-23T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Read the full post at dlants.me]]></summary>
+        <content type="html"><![CDATA[Read the full post at dlants.me]]></content>
+        <author>
+            <name>Denis Lantsman</name>
+            <email>denis.lantsman@gmail.com</email>
+            <uri>https://dlants.me</uri>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[With AI, you barely need a frontend framework]]></title>
         <id>vamp</id>
