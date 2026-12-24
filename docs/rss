@@ -4,7 +4,7 @@
         <title>dlants.me</title>
         <link>https://dlants.me</link>
         <description>Writing about things that I feel like writing about</description>
-        <lastBuildDate>Thu, 24 Dec 2026 05:50:01 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 05:57:01 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>awesome</generator>
         <language>en</language>
@@ -22,7 +22,7 @@
         <category>Ed-Tech</category>
         <atom:link href="https://dlants.me/rss" rel="self" type="application/rss+xml"/>
         <item>
-            <title><![CDATA[Developing with intents]]></title>
+            <title><![CDATA[Keeping track of intent in AI-generated code]]></title>
             <link>https://dlants.me/intents.html?ref=rss</link>
             <guid>intents</guid>
             <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>

@@ -1,5 +1,5 @@
 ---
-title: Developing with intents
+title: Keeping track of intent in AI-generated code
 shortUrl: intents
 publishDate: "2026-12-23"
 tags: ["tech"]

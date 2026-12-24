@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://dlants.me/tech</id>
     <title>dlants.me - tech</title>
-    <updated>2026-12-24T05:50:01.774Z</updated>
+    <updated>2026-12-24T05:57:01.570Z</updated>
     <generator>awesome</generator>
     <author>
         <name>Denis Lantsman</name>
@@ -15,7 +15,7 @@
     <logo>https://dlants.me/black-rectangle.svg</logo>
     <rights>All rights reserved, 2023, Denis Lantsman</rights>
     <entry>
-        <title type="html"><![CDATA[Developing with intents]]></title>
+        <title type="html"><![CDATA[Keeping track of intent in AI-generated code]]></title>
         <id>intents</id>
         <link href="https://dlants.me/intents.html?ref=rss"/>
         <updated>2026-12-23T00:00:00.000Z</updated>
